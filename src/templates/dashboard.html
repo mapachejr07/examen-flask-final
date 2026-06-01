@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block body %}
+    <h1>Bienvenido al Dashboard</h1>
+
+    <h1>Bienvenido: {{ session['name'] }}</h1>
+    <h1>Registro: {{ session['registro'] }}</h1>
+    <h1>Login: {{ session['login'] }}</h1>
+
+    {% for i in datos %}
+        <h1>{{ i['name'] }}</h1>
+        <h1>{{ i['gender'] }}</h1>
+        <img src=" {{i['image']}} " alt="">
+    {% endfor %}
+
+{% endblock %}

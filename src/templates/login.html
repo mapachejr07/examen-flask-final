@@ -1,0 +1,15 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block body %}
+    <h1>Bienvenido al Login</h1>
+
+    <form action=" {{url_for('login')}} " method="post">
+        <input type="text" name="email" placeholder="introduce tu email....">
+        <input type="text" name="password" placeholder="introduce tu password....">
+        <button>Iniciar sesión</button>
+    </form>
+{% endblock %}

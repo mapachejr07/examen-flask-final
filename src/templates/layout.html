@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/static/estilo.css">
+    <title>{% block title %}
+        
+    {% endblock %}</title>
+</head>
+<body>
+    <div>
+        <a href=" {{url_for('inicio')}} ">Inicio</a>
+        <a href=" {{url_for('about')}} ">About</a>
+
+        <a href=" {{url_for('do_register')}} ">Register</a>
+        <a href=" {{url_for('do_login')}} ">Login</a>
+        <a href=" {{url_for('do_dashboard')}} ">Peticion</a>
+        <a href=" {{url_for('do_favorites')}} ">Favoritos</a>
+        <a href=" {{url_for('do_logout')}} ">Cerrar sesión</a>
+    </div>
+
+    {% with messages = get_flashed_messages()  %}
+        {% for message in messages %}
+            {% if message %}
+                <p> {{ message }}</p>
+            {% endif %}
+        {% endfor %}
+        
+    {% endwith %}
+
+    {% block body %}
+        
+    {% endblock %}
+    
+</body>
+</html>
